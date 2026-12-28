@@ -270,3 +270,19 @@ details p{margin-top:.9rem;color:var(--alu);font-size:1rem}
   #beschlag,#camper,.wisch-hinweis,.freiwischen{display:none !important}
   *{transition:none !important}
 }
+
+/* Messekalender: Veranstalterlinks und noch unbestätigte Termine. */
+#messen .m-name a{color:inherit;text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:.2em}
+#messen .m-name a:hover{color:var(--signal)}
+#messen .m-name small,#messen .m-fuss,#messen .m-jahr{color:var(--alu)}
+#messen .m-status{color:var(--alu);font-family:var(--schrift-display);font-size:.85rem;margin:.75rem 0 1.4rem}
+#messen .m-pending{margin-top:2rem;padding:1rem;border:1px solid var(--linie);border-radius:4px}
+#messen .m-pending summary{font-size:.95rem}
+#messen .m-pending ul{padding:1rem 1rem 0;color:var(--alu)}
+#messen .m-pending li+li{margin-top:.7rem}
+#messen .m-zeile{grid-template-columns:9rem 1fr}
+#messen .m-datum{white-space:nowrap}
+@media(max-width:640px){
+  #messen .m-zeile{grid-template-columns:1fr}
+  #messen .m-datum{white-space:normal}
+}
