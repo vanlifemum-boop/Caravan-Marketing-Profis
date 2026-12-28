@@ -155,62 +155,14 @@ const EMPFAENGER = "check@caravan-marketing-profis.de";
    2) Messekalender
    ========================================================= */
 (function(){
-  const MESSEN = [
-    ['Rest 2026', [
-      ['01.–04.10.','caravan live','Messe Freiburg'],
-      ['09.–18.10.','Herbst-Sondershow','Sulzemoos bei München'],
-      ['23.–24.10.','Reisebörse','Donau-Einkaufszentrum Regensburg'],
-      ['29.10.–01.11.','Reisen & Caravan','Messe Erfurt'],
-      ['06.–08.11.','caravan bremen','Messe Bremen'],
-      ['06.–07.11.','Reisebörse','Stern-Center Potsdam'],
-      ['18.–22.11.','Touristik & Caravaning (TC)','Messe Leipzig'],
-      ['26.–29.11.','CARAVAN & CAMPING / AUTO CAMPING CARAVAN','Messe Berlin']
-    ]],
-    ['2027', [
-      ['08.–10.01.','TOURISMA & Caravaning','Messe Magdeburg'],
-      ['08.–10.01.','Reisen & Caravaning','Messe Chemnitz'],
-      ['15.–17.01.','Reisemesse Zwickau','Zwickau'],
-      ['15.–17.01.','CARAVAN FREIZEIT REISEN','Weser-Ems-Hallen Oldenburg'],
-      ['16.–24.01.','CMT','Messe Stuttgart'],
-      ['29.–31.01.','Reisemesse Dresden','Messe Dresden'],
-      ['03.–07.02.','CARAVANING HAMBURG / oohh! FreizeitWelten','Messe Hamburg'],
-      ['10.–14.02.','abf, abf Caravaning & Camping, abf Vanlife','Messe Hannover'],
-      ['10.–14.02.','f.re.e','Messe München'],
-      ['13.–14.02.','Reisen & Freizeit Messe Saar','Saarbrücken'],
-      ['24.–28.02.','Reise + Camping','Messe Essen'],
-      ['10.–14.03.','Freizeit, Touristik & Garten','Messe Nürnberg'],
-      ['17.–21.03.','Urlaub Freizeit Reisen','Messe Friedrichshafen'],
-      ['19.–21.03.','Boot & Angeln / Camping & Caravaning','HanseMesse Rostock'],
-      ['Frühjahr','Caravanfrühling','Münster'],
-      ['Frühjahr','Ferien & Freizeit','Cottbus'],
-      ['08.–11.04.','Leben Wohnen Freizeit','Messe Ulm'],
-      ['17.–18.04.','Camping Caravan Outdoor & Sport','Messehalle Straubing'],
-      ['21.–23.05.','Camper & Vanlife EVENT MESSE','Springe bei Hannover'],
-      ['27.–30.05.','Abenteuer & Allrad','Bad Kissingen'],
-      ['Ende Aug.','Caravan Salon','Messe Düsseldorf']
-    ]]
-  ];
-  const ziel = document.getElementById('messeliste');
-  if(!ziel) return;
-  MESSEN.forEach(([jahr, liste]) => {
-    const h = document.createElement('div');
-    h.className = 'm-jahr'; h.textContent = jahr;
-    ziel.appendChild(h);
-    liste.forEach(([datum, name, ort]) => {
-      const z = document.createElement('div');
-      z.className = 'm-zeile';
-      const d = document.createElement('div');
-      d.className = 'm-datum'; d.textContent = datum;
-      const n = document.createElement('div');
-      n.className = 'm-name'; n.textContent = name;
-      const o = document.createElement('small');
-      o.textContent = ort; n.appendChild(o);
-      z.appendChild(d); z.appendChild(n);
-      ziel.appendChild(z);
-    });
-  });
+const events=[["2027-01-08","2027-01-10","TOURISMA & Caravaning","Messe Magdeburg","https://www.tc-magdeburg.com/besuchen"],["2027-01-08","2027-01-10","Reisen & Caravaning","Messe Chemnitz","https://www.reisen-caravaning-chemnitz.de/"],["2027-01-15","2027-01-17","Reisemesse Zwickau","Sparkassen-Arena, Zwickau","https://www.kultourz.de/reisemesse-fuer-aussteller.php"],["2027-01-15","2027-01-17","CARAVAN FREIZEIT REISEN","Weser-Ems-Hallen Oldenburg","https://www.caravan-freizeit-reisen.de/fuer-besucher/"],["2027-01-16","2027-01-24","CMT","Messe Stuttgart","https://www.messe-stuttgart.de/cmt/programm/buehnen-events/cmt-wissenrallye/"],["2027-01-29","2027-01-31","Reisemesse Dresden","Messe Dresden","https://www.messe-dresden.de/veranstaltung/reisemesse-dresden-2027"],["2027-02-04","2027-02-07","REISEN & CARAVANING Hamburg","Messe Hamburg","https://www.messe-stuttgart.de/cmt/messe/weitere-urlaubsmessen/"],["2027-02-10","2027-02-14","ABF","Messe Hannover","https://www.abf-hannover.de/de/"],["2027-02-10","2027-02-14","f.re.e","Messe München","https://free-muenchen.de/de/messe/"],["2027-02-13","2027-02-14","Reisen & Freizeit Messe Saar","Saarbrücken","https://www.ccsaar.de/events/reisen-freizeit-messe-2027/"],["2027-02-24","2027-02-28","Reise + Camping","Messe Essen","https://www.reise-camping.de/tickets/index-7.html"],["2027-03-10","2027-03-14","Freizeit, Touristik & Garten","Messe Nürnberg","https://www.freizeitmesse.de/ueber-die-messe/messeprofil"],["2027-03-17","2027-03-21","Urlaub Freizeit Reisen – IBO","Messe Friedrichshafen","https://www.ibo-messe.de/"],["2027-03-19","2027-03-21","Boot-Camping-Fahrrad","HanseMesse Rostock","https://www.expotecgmbh.de/en/events/boot-camping-cycling-rostock-2027/"],["2027-04-08","2027-04-11","Leben, Wohnen, Freizeit","Messe Ulm","https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/49317/Leben%2C%20Wohnen%2C%20Freizeit/Ulm-Messe/Freizeit/"],["2027-04-17","2027-04-18","Camping, Caravan, Outdoor & Sport","Messehalle Straubing","https://campingcos.de/"],["2027-05-21","2027-05-23","Camper & Vanlife Event","Jagdschloss Springe","https://www.mikroabenteuer.events/"],["2027-05-27","2027-05-30","Abenteuer & Allrad","Bad Kissingen","https://www.abenteuer-allrad.de/messe-infos/faq-haeufig-gestellte-fragen"],["2027-08-27","2027-09-05","CARAVAN SALON Düsseldorf","Messe Düsseldorf · Preview Day 27.08.","https://www.caravan-salon.de/de/Daten_Fakten"]];
+const pending=[["Caravanfrühling","Münster","https://www.mevelo.de/caravan-fruehling/"],["Ferien & Freizeit","Cottbus","https://www.cmt-cottbus.de/veranstaltungen/"]];
+function berlinDate(now=new Date()){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-');}
+function label(a,b){const s=a.split('-'),e=b.split('-');return s[1]===e[1]?s[2]+'.–'+e[2]+'.'+e[1]+'.':s[2]+'.'+s[1]+'.–'+e[2]+'.'+e[1]+'.';}
+function render(today=berlinDate()){let list=document.querySelector('#messeliste');list.replaceChildren();let visible=events.filter(e=>e[1]>=today).sort((a,b)=>a[0].localeCompare(b[0]));let year='';for(let [start,end,name,place,url] of visible){let y=start.slice(0,4);if(year!==y){year=y;let h=document.createElement('h3');h.className='m-jahr';h.textContent=y;list.append(h);}let row=document.createElement('div');row.className='m-zeile';let date=document.createElement('div');date.className='m-datum';date.textContent=label(start,end);date.setAttribute('aria-label',start+' bis '+end);let d=document.createElement('div');d.className='m-name';let a=document.createElement('a');a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener noreferrer';let small=document.createElement('small');small.textContent=place;d.append(a,small);row.append(date,d);list.append(row);}document.querySelector('.m-status').textContent=visible.length + (visible.length===1 ? ' bestätigter kommender Termin' : ' bestätigte kommende Termine') + ' · Stand 28.12.2026';if(!visible.length){list.textContent='Aktuell sind keine bestätigten kommenden Termine in dieser Auswahl.';}}
+if (!document.querySelector('#messeliste')) return;
+for (let [name,place,url] of pending){let li=document.createElement('li'),a=document.createElement('a');a.href=url;a.textContent=name+' · '+place;a.target='_blank';a.rel='noopener noreferrer';li.append(a, document.createTextNode(' – Termin 2027 noch nicht bestätigt.'));document.querySelector('#pending').append(li)};render();
 })();
-
 /* =========================================================
    3) Marketing-Check → E-Mail
    ========================================================= */
